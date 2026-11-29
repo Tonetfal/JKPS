@@ -315,7 +315,7 @@ void Menu::openWindow()
     sf::Uint32 style;
 #ifdef _WIN32
     style = sf::Style::Close;
-#elif linux
+#elif linux || __APPLE__
     style = sf::Style::Default;
 #else
 #error Unsupported compiler
