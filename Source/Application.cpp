@@ -482,7 +482,7 @@ void Application::openWindow()
     sf::Uint32 style;
 #ifdef _WIN32
     style = Settings::WindowTitleBar ? sf::Style::Close : sf::Style::None;
-#elif linux
+#elif linux || __APPLE__
     style = Settings::WindowTitleBar ? sf::Style::Default : sf::Style::None;
 #else
 #error Unsupported compiler
@@ -493,7 +493,7 @@ void Application::openWindow()
     mWindow.create(sf::VideoMode(getWindowWidth(), getWindowHeight()), "JKPS", style);
     mWindow.setKeyRepeatEnabled(false);
     mWindow.setFramerateLimit(getApplicationUpdateFrequency());
-#ifdef linux
+#if defined(linux) || defined(__APPLE__)
     if (style == sf::Style::None)
     {
         auto desktop = sf::VideoMode::getDesktopMode();

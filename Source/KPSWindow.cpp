@@ -104,7 +104,7 @@ void KPSWindow::openWindow()
     sf::Uint32 style;
 #ifdef _WIN32
     style = sf::Style::Close;
-#elif linux
+#elif linux || __APPLE__
     style = sf::Style::Default;
 #else
 #error Unsupported compiler
@@ -113,7 +113,7 @@ void KPSWindow::openWindow()
     mWindow.create(sf::VideoMode(Settings::KPSWindowSize.x, 
         Settings::KPSWindowSize.y), "KPS Window", style);
 
-#ifdef linux
+#if defined(linux) || defined(__APPLE__)
     auto desktop = sf::VideoMode::getDesktopMode();
     mWindow.setPosition(sf::Vector2i(
         desktop.width / 1.5  - mWindow.getSize().x / 2, 
