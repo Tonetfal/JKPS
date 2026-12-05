@@ -124,6 +124,7 @@ namespace Settings
     extern int WindowBonusSizeBottom;
     extern int WindowBonusSizeLeft;
     extern int WindowBonusSizeRight;
+    extern bool WindowPinToTop;
 
     // [KPS window]
     extern bool KPSWindowEnabledFromStart;

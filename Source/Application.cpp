@@ -7,6 +7,10 @@
 #include "../Headers/Menu.hpp"
 #include "../Headers/ConfigHelper.hpp"
 
+#ifdef __APPLE__
+#include "../Headers/PinToTop.hpp"
+#endif
+
 #include <SFML/Window/Event.hpp>
 #include <SFML/Graphics/Transformable.hpp>
 
@@ -323,6 +327,16 @@ void Application::unloadChangesQueue()
 		{
 			mWindow.setFramerateLimit(getApplicationUpdateFrequency());
 		}
+        
+        #ifdef __APPLE__
+        if (pair.first == LogicalParameter::ID::MainWndwPinToTop)
+        {
+            if (Settings::WindowPinToTop)
+                PinToTop::pinWindowOnTop(mWindow.getSystemHandle());
+            else
+                PinToTop::unPinWindowFromTop(mWindow.getSystemHandle());
+        }
+        #endif
 
         mBackground->rescale();
     }
@@ -482,7 +496,7 @@ void Application::openWindow()
     sf::Uint32 style;
 #ifdef _WIN32
     style = Settings::WindowTitleBar ? sf::Style::Close : sf::Style::None;
-#elif linux
+#elif linux || __APPLE__
     style = Settings::WindowTitleBar ? sf::Style::Default : sf::Style::None;
 #else
 #error Unsupported compiler
@@ -493,7 +507,7 @@ void Application::openWindow()
     mWindow.create(sf::VideoMode(getWindowWidth(), getWindowHeight()), "JKPS", style);
     mWindow.setKeyRepeatEnabled(false);
     mWindow.setFramerateLimit(getApplicationUpdateFrequency());
-#ifdef linux
+#if defined(linux) || defined(__APPLE__)
     if (style == sf::Style::None)
     {
         auto desktop = sf::VideoMode::getDesktopMode();
@@ -502,6 +516,13 @@ void Application::openWindow()
             desktop.width  / 2 - windowSize.x / 2, 
             desktop.height / 2 - windowSize.y / 2));
     }
+#endif
+
+#ifdef __APPLE__
+    if (Settings::WindowPinToTop)
+        PinToTop::pinWindowOnTop(mWindow.getSystemHandle());
+    else
+        PinToTop::unPinWindowFromTop(mWindow.getSystemHandle());
 #endif
 }
 
