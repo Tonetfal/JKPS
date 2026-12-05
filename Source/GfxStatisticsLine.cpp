@@ -235,5 +235,6 @@ bool GfxStatisticsLine::parameterIdMatches(LogicalParameter::ID id)
         id == LogicalParameter::ID::MainWndwTop ||
         id == LogicalParameter::ID::MainWndwBot ||
         id == LogicalParameter::ID::MainWndwLft ||
-        id == LogicalParameter::ID::MainWndwRght;
+        id == LogicalParameter::ID::MainWndwRght ||
+        id == LogicalParameter::ID::MainWndwPinToTop;
 }

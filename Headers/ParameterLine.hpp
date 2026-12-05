@@ -448,6 +448,7 @@ class ParameterLine : public sf::Drawable, public sf::Transformable, public std:
             MainWndwBot,
             MainWndwLft,
             MainWndwRght,
+            MainWndwPinToTop,
             MainWndwMty,
 
             KPSWndwColl,
