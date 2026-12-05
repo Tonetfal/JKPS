@@ -109,6 +109,7 @@ int WindowBonusSizeTop;
 int WindowBonusSizeBottom;
 int WindowBonusSizeLeft;
 int WindowBonusSizeRight;
+bool WindowPinToTop;
 
 // [KPS window]
 bool KPSWindowEnabledFromStart;

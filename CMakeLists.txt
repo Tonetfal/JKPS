@@ -9,7 +9,13 @@ include_directories(${PROJECT_SOURCE_DIR})
 file(GLOB_RECURSE SRC_SOURCES "Source/*.cpp")
 file(GLOB_RECURSE SRC_HEADERS "Headers/*.hpp")
 
-add_executable(${PROJECT_NAME} ${SRC_SOURCES} ${SRC_HEADERS})
+if(APPLE)
+    file(GLOB_RECURSE OBJC_SOURCES "Source/*.mm")
+else()
+    list(REMOVE_ITEM SRC_HEADERS "Headers/PinToTop.hpp")
+endif()
+
+add_executable(${PROJECT_NAME} ${SRC_SOURCES} ${SRC_HEADERS} ${OBJC_SOURCES})
 
 target_compile_options(
 	${PROJECT_NAME} PRIVATE
@@ -39,3 +45,8 @@ find_package(Threads)
 find_package(SFML 2.5 COMPONENTS system window graphics REQUIRED)
 
 target_link_libraries(${PROJECT_NAME} sfml-system sfml-window sfml-graphics ${CMAKE_THREAD_LIBS_INIT})
+
+if(APPLE)
+    find_library(APPKIT AppKit REQUIRED)
+    target_link_libraries(${PROJECT_NAME} ${APPKIT})
+endif()

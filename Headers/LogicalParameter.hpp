@@ -423,6 +423,7 @@ struct LogicalParameter
             MainWndwBot,
             MainWndwLft,
             MainWndwRght,
+            MainWndwPinToTop,
 
             KPSWndwEn,
             KPSWndwSz,
