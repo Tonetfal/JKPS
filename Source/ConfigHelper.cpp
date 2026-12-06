@@ -1241,8 +1241,8 @@ ParameterPath getOldParName(ParameterPath parPath)
         else if (parPath.name == "Bonus size right")
             newPath.name = 		 "Window bonus size right";
         
-        else if (parPath.name == "Pin to top (currently only works on macos")
-            newPath.name = 		 "Pin window to top (currently only works on macos";
+        else if (parPath.name == "Pin to top (currently only works on macos)")
+            newPath.name = 		 "Pin window to top (currently only works on macos)";
     }
 
 
