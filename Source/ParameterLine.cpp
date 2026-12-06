@@ -1256,7 +1256,9 @@ ParameterLine::ID ParameterLine::parIdToParLineId(LogicalParameter::ID id)
         case LogicalParameter::ID::MainWndwBot: return ParameterLine::ID::MainWndwBot;
         case LogicalParameter::ID::MainWndwLft: return ParameterLine::ID::MainWndwLft;
         case LogicalParameter::ID::MainWndwRght: return ParameterLine::ID::MainWndwRght;
+        #ifdef __APPLE__
         case LogicalParameter::ID::MainWndwPinToTop: return ParameterLine::ID::MainWndwPinToTop;
+        #endif
 
         case LogicalParameter::ID::KPSWndwEn: return ParameterLine::ID::KPSWndwEn;
         case LogicalParameter::ID::KPSWndwSz: return ParameterLine::ID::KPSWndwSz;
