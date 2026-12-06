@@ -673,7 +673,9 @@ void Menu::buildParametersMap()
     mParameters.emplace(std::make_pair(LogicalParameter::ID::MainWndwBot,                 new LogicalParameter(LogicalParameter::Type::Int,           &Settings::WindowBonusSizeBottom,                       "Bonus size bottom", "6", -10000, 10000)));
     mParameters.emplace(std::make_pair(LogicalParameter::ID::MainWndwLft,                 new LogicalParameter(LogicalParameter::Type::Int,           &Settings::WindowBonusSizeLeft,                         "Bonus size left", "6", -10000, 10000)));
     mParameters.emplace(std::make_pair(LogicalParameter::ID::MainWndwRght,                new LogicalParameter(LogicalParameter::Type::Int,           &Settings::WindowBonusSizeRight,                        "Bonus size right", "105", -10000, 10000)));
+    #ifdef __APPLE__
     mParameters.emplace(std::make_pair(LogicalParameter::ID::MainWndwPinToTop,            new LogicalParameter(LogicalParameter::Type::Bool,          &Settings::WindowPinToTop,                              "Pin to top (currently only works on macos)", "False")));
+    #endif
 
     mParameters.emplace(std::make_pair(LogicalParameter::ID::KPSWndwEn,                   new LogicalParameter(LogicalParameter::Type::Bool,          &Settings::KPSWindowEnabledFromStart,                   "Enable from start", "False")));
     mParameters.emplace(std::make_pair(LogicalParameter::ID::KPSWndwSz,                   new LogicalParameter(LogicalParameter::Type::VectorU,       &Settings::KPSWindowSize,                               "Window size", "300,300", 0, 10000)));
